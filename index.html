@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HODLROAD</title>
+  <meta name="description" content="Влад, fullstack-разработчик. Проекты, open source и стек.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" type="image/png" href="assets/avatar.png">
+  <link rel="preload" href="assets/fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Pixelify Sans"; font-weight: 400; font-display: swap;
+      src: url(assets/fonts/pixelify-sans-cyrillic-400-normal.woff2) format("woff2");
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "Pixelify Sans"; font-weight: 400; font-display: swap;
+      src: url(assets/fonts/pixelify-sans-latin-400-normal.woff2) format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap;
+      src: url(assets/fonts/jetbrains-mono-cyrillic-400-normal.woff2) format("woff2");
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap;
+      src: url(assets/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap;
+      src: url(assets/fonts/jetbrains-mono-cyrillic-500-normal.woff2) format("woff2");
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap;
+      src: url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    :root {
+      --bg: #0b0b0c;
+      --panel: #1c1c1f;
+      --line: #26262a;
+      --frame: #2e2e33;
+      --text: #d6d6d6;
+      --muted: #7a7a7a;
+      --bright: #ffffff;
+      --accent: #ff3b3b;
+      --accent-dim: #5c1f1f;
+      --pixel: "Pixelify Sans", ui-monospace, monospace;
+      --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 15px/1.7 var(--mono);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .accent { color: var(--accent); }
+    .muted { color: var(--muted); }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+    /* Переключатель языка */
+    .lang {
+      position: absolute; top: 14px; right: 16px;
+      display: flex; gap: 2px; font-size: 13px;
+    }
+    .lang button {
+      font: inherit; color: var(--muted); background: none; border: 0;
+      padding: 4px 6px; cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] { color: var(--accent); }
+    .lang button:hover { color: var(--bright); }
+
+    /* Обложка */
+    .cover {
+      min-height: 88svh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 56px 16px 32px;
+    }
+    .avatar {
+      width: 144px; height: 144px;
+      image-rendering: pixelated;
+      margin-bottom: 18px;
+    }
+    .logo {
+      font: 400 clamp(36px, 9vw, 56px)/1.1 var(--pixel);
+      color: var(--bright); letter-spacing: 3px; margin: 0;
+    }
+    .cursor { color: var(--accent); animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .tagline { color: var(--muted); margin: 6px 0 28px; }
+    .menu { list-style: none; margin: 0; padding: 0; text-align: left; font: 400 20px/2.1 var(--pixel); }
+    .menu a { text-decoration: none; color: var(--muted); display: block; padding-left: 1.4em; position: relative; }
+    .menu a::before { content: "►"; position: absolute; left: 0; color: var(--accent); visibility: hidden; }
+    .menu a.active { color: var(--bright); }
+    .menu a.active::before { visibility: visible; }
+    .hint { color: var(--muted); font-size: 12px; margin-top: 28px; }
+    .hint-keys { display: inline; }
+    @media (hover: none) { .hint-keys { display: none; } }
+
+    /* Разделы-«уровни» */
+    section { border-top: 2px dashed var(--line); padding: 40px 0; scroll-margin-top: 8px; }
+    h2 { font: 400 26px/1.2 var(--pixel); color: var(--bright); margin: 0 0 20px; }
+    h2::before { content: "▸ "; color: var(--accent); }
+
+    .card {
+      border: 3px solid var(--frame);
+      box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 5px var(--panel);
+      padding: 18px 20px; margin-bottom: 16px;
+      transition: border-color .15s;
+    }
+    .card:hover, .card:focus-within { border-color: var(--accent); }
+    .card h3 { font: 500 16px/1.4 var(--mono); color: var(--bright); margin: 0; }
+    .card .meta { color: var(--muted); font-size: 13px; margin: 2px 0 10px; }
+    .card p { margin: 0; font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding: 0; list-style: none; }
+    .tags li { font-size: 12px; color: var(--accent); border: 1px solid var(--accent-dim); padding: 0 7px; }
+    .links { display: flex; gap: 18px; margin-top: 12px; font-size: 13px; }
+    .links a { color: var(--accent); text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+
+    .pr { font-size: 14px; }
+    .pr a { color: var(--bright); text-decoration: none; }
+    .pr a:hover .pr-repo { text-decoration: underline; }
+    .pr p { margin: 4px 0 0; }
+
+    .stack { display: grid; grid-template-columns: 120px 1fr; row-gap: 6px; margin: 0; font-size: 14px; }
+    .stack dt { color: var(--muted); }
+    .stack dd { margin: 0; }
+    @media (max-width: 480px) {
+      .stack { grid-template-columns: 1fr; row-gap: 0; }
+      .stack dd { margin-bottom: 10px; }
+      .card { padding: 16px; }
+    }
+
+    footer { border-top: 2px dashed var(--line); text-align: center; padding: 28px 0 40px; }
+    footer a { font: 400 17px var(--pixel); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .gameover { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cursor { animation: none; }
+      .card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lang" role="group" aria-label="Язык / Language">
+    <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+    <span class="muted" aria-hidden="true">/</span>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+
+  <header class="cover">
+    <img class="avatar" src="assets/avatar.png" width="48" height="48" alt="">
+    <h1 class="logo">HODLROAD<span class="cursor" aria-hidden="true">_</span></h1>
+    <p class="tagline">fullstack · python · typescript</p>
+    <nav aria-label="Разделы" data-i18n-aria="navLabel">
+      <ul class="menu">
+        <li><a href="#projects" class="active" data-i18n="menuProjects">Проекты</a></li>
+        <li><a href="#opensource" data-i18n="menuOss">Open source</a></li>
+        <li><a href="#stack" data-i18n="menuStack">Стек</a></li>
+      </ul>
+    </nav>
+    <p class="hint">↓ <span data-i18n="hintScroll">листай</span><span class="hint-keys"> <span data-i18n="hintOr">или жми</span> <span class="accent">↑ ↓ Enter</span></span></p>
+  </header>
+
+  <main class="wrap">
+    <section id="projects">
+      <h2 data-i18n="menuProjects">Проекты</h2>
+
+      <article class="card">
+        <h3 data-i18n="panelTitle">Внутренняя панель для поддержки и HR</h3>
+        <p class="meta" data-i18n="panelMeta">коммерческий проект · код закрыт</p>
+        <p data-i18n="panelText">Отчёты, подбор, рассылки, синхронизации данных, фоновые задачи и уведомления о сбоях.</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li></ul>
+      </article>
+
+      <article class="card">
+        <h3>work-schedule</h3>
+        <p class="meta" data-i18n="wsMeta">пет-проект · PWA</p>
+        <p data-i18n="wsText">Календарь смен для графика 2/2. Работает офлайн и ставится на телефон как приложение.</p>
+        <ul class="tags"><li>JavaScript</li><li>PWA</li><li>GitHub Pages</li></ul>
+        <div class="links">
+          <a href="https://hodlroad.github.io/work-schedule/"><span data-i18n="linkSite">Сайт</span> ↗</a>
+          <a href="https://github.com/hodlroad/work-schedule"><span data-i18n="linkCode">Код</span> ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="opensource">
+      <h2>Open source</h2>
+      <div class="pr">
+        <a href="https://github.com/webosbrew/youtube-webos/pull/504"><span class="accent">#504</span> <span class="pr-repo">webosbrew/youtube-webos</span></a>
+        <p data-i18n="prText">Настройка, которая отключает автопаузу «Continue watching?» в YouTube на телевизорах LG.</p>
+      </div>
+    </section>
+
+    <section id="stack">
+      <h2 data-i18n="menuStack">Стек</h2>
+      <dl class="stack">
+        <dt>backend</dt><dd>Python · FastAPI · SQLAlchemy · Alembic · APScheduler</dd>
+        <dt>frontend</dt><dd>TypeScript · React · Next.js · Tailwind · Zustand · SWR</dd>
+        <dt data-i18n="stackData">данные</dt><dd>PostgreSQL · Redis · Trino</dd>
+        <dt>infra</dt><dd>Docker Compose · nginx · GitLab CI · Keycloak · SOPS</dd>
+        <dt data-i18n="stackQa">качество</dt><dd>pytest · ruff · pyright · ESLint</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a href="https://github.com/hodlroad">github.com/<span class="accent">hodlroad</span></a>
+    <p class="gameover">GAME OVER? <span class="accent">HODL.</span></p>
+  </footer>
+
+  <script>
+    // Тексты на двух языках. В HTML по умолчанию русские, чтобы страница читалась и без JS.
+    const TEXTS = {
+      ru: {
+        title: "HODLROAD",
+        description: "Влад, fullstack-разработчик. Проекты, open source и стек.",
+        navLabel: "Разделы",
+        menuProjects: "Проекты", menuOss: "Open source", menuStack: "Стек",
+        hintScroll: "листай", hintOr: "или жми",
+        panelTitle: "Внутренняя панель для поддержки и HR",
+        panelMeta: "коммерческий проект · код закрыт",
+        panelText: "Отчёты, подбор, рассылки, синхронизации данных, фоновые задачи и уведомления о сбоях.",
+        wsMeta: "пет-проект · PWA",
+        wsText: "Календарь смен для графика 2/2. Работает офлайн и ставится на телефон как приложение.",
+        linkSite: "Сайт", linkCode: "Код",
+        prText: "Настройка, которая отключает автопаузу «Continue watching?» в YouTube на телевизорах LG.",
+        stackData: "данные", stackQa: "качество"
+      },
+      en: {
+        title: "HODLROAD",
+        description: "Vlad, fullstack developer. Projects, open source and stack.",
+        navLabel: "Sections",
+        menuProjects: "Projects", menuOss: "Open source", menuStack: "Stack",
+        hintScroll: "scroll", hintOr: "or press",
+        panelTitle: "Internal panel for support and HR teams",
+        panelMeta: "commercial project · closed source",
+        panelText: "Reports, recruiting, internal mailings, data sync, background jobs and failure alerts.",
+        wsMeta: "pet project · PWA",
+        wsText: "Shift calendar for a 2-on, 2-off schedule. Works offline and installs on a phone like an app.",
+        linkSite: "Site", linkCode: "Code",
+        prText: "An option that turns off the “Continue watching?” auto-pause in YouTube on LG TVs.",
+        stackData: "data", stackQa: "quality"
+      }
+    };
+
+    function readSavedLang() {
+      try { return localStorage.getItem("lang"); } catch { return null; }
+    }
+
+    function saveLang(lang) {
+      try { localStorage.setItem("lang", lang); } catch { /* приватный режим: просто не запоминаем */ }
+    }
+
+    function applyLang(lang) {
+      const t = TEXTS[lang];
+      document.documentElement.lang = lang;
+      document.title = t.title;
+      document.querySelector('meta[name="description"]').content = t.description;
+      document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n]; });
+      document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t[el.dataset.i18nAria]); });
+      document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    }
+
+    const saved = readSavedLang();
+    const initial = TEXTS[saved] ? saved : (navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en";
+    applyLang(initial);
+
+    document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+      applyLang(b.dataset.lang);
+      saveLang(b.dataset.lang);
+    }));
+
+    // Меню обложки: стрелки двигают курсор ►, Enter переходит к разделу, мышь тоже двигает курсор.
+    const items = [...document.querySelectorAll(".menu a")];
+    let current = 0;
+
+    function select(i) {
+      current = (i + items.length) % items.length;
+      items.forEach((a, k) => a.classList.toggle("active", k === current));
+    }
+
+    items.forEach((a, i) => {
+      a.addEventListener("mouseenter", () => select(i));
+      a.addEventListener("focus", () => select(i));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      // Управляем меню только пока обложка на экране и фокус не в другом элементе
+      if (window.scrollY > window.innerHeight * 0.5) return;
+      const focused = document.activeElement;
+      if (focused && focused !== document.body && !items.includes(focused)) return;
+      const move = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+      if (move) {
+        e.preventDefault();
+        select(current + move);
+        if (items.includes(focused)) items[current].focus();
+      }
+      else if (e.key === "Enter" && focused === document.body) { e.preventDefault(); items[current].click(); }
+    });
+  </script>
+</body>
+</html>
